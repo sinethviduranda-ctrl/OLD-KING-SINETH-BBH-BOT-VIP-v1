@@ -1,0 +1,56 @@
+const { Client, LocalAuth, MessageMedia } = require('whatsapp-web.js');
+const qrcode = require('qrcode-terminal');
+
+const client = new Client({
+    authStrategy: new LocalAuth(),
+    puppeteer: { args: ['--no-sandbox'] }
+});
+
+client.on('qr', (qr) => {
+    qrcode.generate(qr, {small: true});
+});
+
+client.on('ready', () => {
+    console.log('OLD KING SINETH MD BOT වැඩ!');
+});
+
+client.on('message', async msg => {
+    let text = msg.body.trim();
+    if(!text.startsWith('.')) return;
+
+    // .menu
+    if(text === '.menu'){
+        let menu = `*╭─── OLD KING SINETH MD BOT ───╮*\n\n*BOT TOOLS*\n.menu - මෙනු එක\n.ping - බොට් වැඩද බලන්න\n.owner - බොසා කවුද\n\n*DOWNLOADER*\n.song <නම> - සිංදුවක් හොයන්න\n.video <link> - වීඩියෝ ලින්ක් එක දෙන්න\n.tt <link> - TikTok වීඩියෝ එක\n\n*╰─── SINETH MD ───╯*`;
+        msg.reply(menu);
+    }
+
+    // .ping
+    else if(text === '.ping'){
+        msg.reply('Pong! 🏓 OLD KING වැඩ බන්!');
+    }
+
+    // .owner
+    else if(text === '.owner'){
+        msg.reply('මේ බොට් එකේ බොසා SINETH 👑');
+    }
+
+    // .song
+    else if(text.startsWith('.song ')){
+        let songName = text.replace('.song ', '');
+        msg.reply(`🎵 *${songName}* හොයනවා බන්...\n\nYouTube එකේ හොයන්න මෙතන ඔබන්න:\nhttps://www.youtube.com/results?search_query=${encodeURIComponent(songName)}`);
+    }
+
+    // .video
+    else if(text.startsWith('.video ')){
+        let link = text.replace('.video ', '');
+        msg.reply(`📥 වීඩියෝ එක බාගන්න ලෑස්තියි බන්...\nLink: ${link}\n\nටිකක් ඉන්න, මම ලින්ක් එක චෙක් කරනවා.`);
+    }
+
+    // .tt
+    else if(text.startsWith('.tt ')){
+        let link = text.replace('.tt ', '');
+        msg.reply(`📥 TikTok වීඩියෝ එක බාගන්න හදනවා...\nLink: ${link}`);
+    }
+});
+
+client.initialize();
